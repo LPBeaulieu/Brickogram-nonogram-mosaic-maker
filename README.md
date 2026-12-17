@@ -54,8 +54,8 @@ The code will take a few minutes to run, as it is creating sets of four PDF docu
 
 <h3>Font Files</h3>
 You may place different True Type Font (".ttf") files in the following subfolders of the "Fonts" folder:
-- Cover Page Heading Font: Font used for the heading of the cover page.
 
+- Cover Page Heading Font: Font used for the heading of the cover page.
 - Cover Page Subtitle Font: Font used for the subtitle of the cover page.
 - Answer Key Page Heading Font: Font used for the heading of the answer key page.
 - Instructions Pages Heading Font: Font used for the heading of the instructions section.
