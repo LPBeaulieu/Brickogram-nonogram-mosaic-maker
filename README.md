@@ -43,12 +43,7 @@ Start by downloading the zipped working folder, by going to the top of this gith
 py -m pip install --upgrade Pillow
 ```
 
-<b>Step 2</b>- Install <b>alive-Progress</b> (Python module for a progress bar displayed in command line):
-```
-py -m pip install alive-progress
-```
-
-<b>Step 3</b>- You're now ready to use <b>Brickogram</b>! 🎉
+<b>Step 2</b>- You're now ready to use <b>Brickogram</b>! 🎉
 
 ## 🎈 Usage <a name="usage"></a>
 
@@ -71,9 +66,57 @@ The code will take a few minutes to run, as it is creating sets of four PDF docu
        - In case you wished to change the font for the clue sheet headers, the code will print the smallest font size that was obtained when scaling down each of these headings such that they would fit within the available space on the clue sheet pages. You could then set that as your default font size for the clue sheets heading font and adjust the vertical and horizontal shift of the nonogram grid in the mockup image if needed (see the "Nonogram Grid Horizontal Shift in Mockup Image" and "Nonogram Grid Vertical Shift in Mockup Image" settings in the "Setting up the Puzzle Mockup Image Settings Menu" menu).
    -  Clue Numbers Font: Font used for the clue numbers on the clue sheets.
 
-<h3>Font Files</h3>
+<h3>1x1 Plate Scans</h3>
+- You will need to have all the scans of the differently colored 1x1 plates that will make up your mosaic present within the "1x1 Plate Scans" folder in JPEG format, with the file names starting with the parenthesized RGB values, followed by the color name (e.g., "(0, 85, 191) Blue.jpg") This will allow the Python code to generate a thumbnail image of the mosaic and to include an answer key in the PDF documents.
 
+Adding More Color 1x1 Plate Scans to the "1x1 plate scans" folder
 
+The 1x1 plate scans found within the "1x1 Plate Scans" folder are used by the Python code to generate the answer key and the thumbnail of what the finished mosaic will look like. The folder will then need to contain scans of all the colors that you will use in your mosaic. Here are the steps required to add a new 1x1 plate scan to the folder.
+
+1. Place all of your different colored 1x1 plates onto a base plate, surrounding each colored 1x1 plate with black 1x1 plates, and scan it at 1200 dpi (you would need to scale down the 400 x 400 px cropping area on step 3 accordingly should you scan at a lower resolution). The scanned image will allow you to extract each color to make up the color palette of your brick set.
+2. Open the image in GNU Image Manipulation Program (GIMP). Click on the "Color Picker Tool", then select the color of your first plate by left-clicking on it. Take note of the RGB values for that plate (you might need to click on the "0...255" to express the R, G and B values on a scale of 0 to 255). Make sure to **only select the color of a given 1 x 1 plate once using the "Color Picker Tool", and then take note of the RGB values for later use when creating the 1x1 plate scan images and when drawing your pixel art images**. This way, all of the colors of the pixel art images that you create and submit to Brickogram will exactly match those that you initially detected when first creating your palette. Otherwise, the very closely related colors originating from several different "Color Picker Tool" actions wouldn't necessarily be equated by the code, resulting in frustration for you down the road, as these different colored clues wouldn't be merged together (several closely related shades of green, for instance). 
+3. Select the 1x1 plate using the "Rectangle Select" tool, with the "Tool Options" panel allowing you to specify the 400 x 400 px size and exact location of the cropping area.
+4. In the "Edit" menu, select "Copy". Then, from the "File" menu, select "New..." and set the width and height to 400 px if you scanned the image at a 1200 dpi resolution. Otherwise, you will need to adjust the pixel size of the side dimension of the cropping area according to your scan resolution. Click on "OK" to generate your new canvas.
+5. Paste your cropped 1x1 plate as a new layer by clicking on "Edit", then selecting "Paste As" and "New Layer". Once that is done, use your reference Hex code value to adjust the hue, lightness and saturation by selecting the "Hue-Saturation..." option from the "Colors" menu.
+6. From the "Layer" menu, select "Transform"  and then "Arbitrary Rotation...". Choose an angle that brings your 1x1 plate in line with a guide that you can slide into place by left-clicking on the top ruler and dragging the guide downwards. Clockwise rotations require a positive angle, while counter clockwise need a negative angle. Click on "Rotate" when you are done.
+7. Left click to anchor the floating layer, select the dark outline using the "Fuzzy Select Tool" and fill it with Dark Stone gray/Dark Bluish Gray (Hex #6c6e68) for dark/grayscale colored 1x1 plates and Flat Silver (Hex #898788) for the other lighter colored 1x1 plates. Clear your selection by heading to the "Select" menu and choosing "None".
+8. Go to the "File" menu and select "Export As...". Save the image as a JPEG file, with the file name beginning with the parenthesized RGB value, followed by the color name 
+(ex: "(0, 85, 191) Blue.jpg")
+
+<h3>Nonogram Grid Size</h3>
+- It is recommended to use the default value of 16 for the side dimension of the nonogram grids (which conveniently also corresponds to the side dimensions of the Technic 16x16 plates used to build the brick mosaics), as there is a maximum of 23 clues that may be displayed on the clue sheets for any given row or column. This means that should you use a larger nonogram grid size, say a 32x32 grid, you would need to carefully design your pixel art drawing to avoid excessive color transitions. None of these issues occur with the default side dimension of 16 cells. You may change the size of the nonogram grid in the "Nonogram Settings" menu (option 3, "Number of Nonogram Cells per Side of the Grid").
+
+<h3>Pixel Art Drawings</h3>
+- You must place your JPEG or PNG pixel art images in the "Pixel Art Images" folder and ensure that you have indexed their colors to the colors of your scanned 1x1 plates (the same colors as the RGB tuples found in the scanned 1x1 plate file names within the "1x1 Plate Scans" folder). The code generates the PDF documents and mockup images (more on that later) in the "Generated Nonogram Puzzles" folder when you select the first option from the main menu ("Generate Nonogram Puzzles with Current Settings").
+
+- There should be at least one line or column containing an isolated pixel surrounded by pixels of a different color in your pixelated image, so that the code may determine how many pixels make up an aggregated pixel (as you could have scaled up your pixel art drawing before submitting it to Brickogram). The reason for this is that the code "walks" across the image at increments equivalent to the minimum detected with or height of an aggregated pixel, in order to gather a list of all the nonogram clue colors. All this means is that you should have at least one pixel somewhere in your drawing that has pixels of different colors than it to its left and right or above and below it (the pixels diagonal to it may be the same color without problems).
+
+<h3>Blank Color Selection</h3>
+- The code automatically picks the lightest color in each nonogram grid making up the mosaic, insofar as the number of 1x1 plates of that color within the grid is above the threshold ("Automatic Blank Color Selection Threshold Percentage"), of which the default value is five percent of the total number of cells within the nonogram grid (so 13 or more cells of that color for a 16x16 nonogram grid). You may also wish to increase or decrease that threshold in the "Nonogram Settings" menu (option 2 from the main menu). 
+- Alternatively, should you wish to only have blanks of a single color for all of the nonogram puzzles generated from the images found in the "Pixel Art Images" folder, you may provide some RGB values or a hex code at the "User-Provided Blank Color Applying to all Nonogram Puzzles" option 1 of the "Nonogram Settings" menu. Importantly, the RGB value must match one of those found in the 1x1 plate JPEG image file names located in the "1x1 Plate Scans" folder.
+- Finally, you may designate a blank color for an individual image by placing the parenthesized RGB value at the end of the file name (e.g., "my pixel art image (0,0,0).jpg" would set the blank color as black for all nonogram puzzles generated from that JPEG image. Once again, the RGB value must match one of those from the 1x1 plate JPEG image file names found in the "1x1 Plate Scans" folder. This blank color will supersede any other blank settings that may apply to other images within the "Pixel Art Images" folder (the default auto-blanks mode, or any color provided in the "User-Provided Blank Color Applying to all Nonogram Puzzles" option 1 of the "Nonogram Settings" menu).
+
+<h3>Blank Color Selection</h3>
+- The code automatically generates some mockup images to better illustrate the product. The first page of the instructions section of the PDF files contains an image explaining how to set up the clue sheets about the nonogram grid. Should you wish to include a backdrop surface for the sheets and nonogram grid to rest on, you would then need to include an image in the "Setting up the Puzzle Surface Mockup Image" subfolder of the "Mockup Images" folder. Secondly, a spread of the different page types within the PDF documents is generated as a PNG image within each PDF output folder. You may alter the background of these by including a different image in the "PDF Document Mockup Image" folder. Finally, should there be at least one image present in the "Brick Mosaic Mockup Images" folder that meets certain file name requirements (more on that in a bit), then the thumbnail image of the brick mosaic will automatically be resized and pasted onto the designated spot on the image.   
+
+The brick mosaic mockup images within the "Brick Mosaic Mockup Images" need to contain at least two important pieces of information in their file names:
+                        
+1- The width and height of the scaled down brick mosaic thumbnail image, expressed as "width x height". You can take a point of reference in the mockup image, say a sofa that normally has a height of about 34 inches, and use it to calculate the scaled down dimensions of your mosaic. In the case of a 96x96 stud mosaic, which would in reality measure 30x30 inches, the mosaic would represent around 30/34 or 88% of the height of the sofa. Then, you would measure the height of the sofa in pixels in your mockup image (in my case 914 pixels) and multiply that by your scaling factor:
+914 px * 0.88 = 804 pixels per side for the rescaled brick mosaic.
+
+2- The top-left "(x, y)" coordinates where the scaled down mosaic image will be pasted onto the mockup image.                        
+
+3- (Optional) Then, you may specify the number of pixels by which the shadow will extend on the wall, where the sign represents the direction of the shadow (a negative sign meaning a left-facing shadow and a positive value (with no signs) meaning that the shadow points to the right. You would then need to provide your value after the "shadow" key word mockup image's file name. For example "shadow -15" would indicate a shadow extending to the left by 15 pixels. In the case where no shadow direction information is included in the brick mosaic mockup image, then a right facing shadow extending by 15 pixels will be used by default.
+
+4- (Optional) Finally, you may indicate the opacity of the shadow after the "opacity" keyword in the file name, where a value of 255 means a fully opaque black shadow and a value of zero means a completely transparent (invisible) shadow. Values in-between these two extremes will give more nuanced shadows. The default value of 56 will be applied should you omit to provide an opacity value in the mockup image file name, and gives a fairly subtle shadow that should suit most purposes.                         
+
+For example, the following mockup file name would be interpreted as follows:
+"Living Room Mockup, from rawpixel, CC0 License 804x804 (1329, 67) shadow 20 opacity 75.png"
+
+1- The brick mosaic thumbnail image will be scaled down to a size of 804 by 804 pixels ("804x804").
+2- The scaled down brick mosaic will be pasted onto the mockup image at the "(x, y)" coordinates of "(1329, 67)" pixels.
+3- The shadow will be right facing (positive value) and will extend by 20 pixels ("shadow 20").
+4- The opacity (A channel value) of the shadow will have a value of 75, which means that it will be 29% of full opacity (75/255*100%=29%) ("opacity 75").
 
 ![Brickogram Puzzle Layout](https://github.com/LPBeaulieu/Brickogram-nonogram-mosaic-maker/blob/main/Github%20Page%20Images/Nonogram%20Clue%20Sheets%20Layout.jpg)<hr>
 When solving the nonogram puzzles, line up your clue pages with the baseplate that you will be using as a nonogram grid, using the grey lines that are drawn along the long edges of the clue sheets, as shown in the image above. You could also subdivide your grid by drawing horizontal and vertical lines on your baseplate using my biodegradable and erasable ink (https://www.instructables.com/Recipe-for-a-Multipurpose-Biodegradable-and-Wet-Er/<br><br>
