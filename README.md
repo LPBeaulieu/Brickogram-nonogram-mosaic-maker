@@ -20,7 +20,7 @@ A neat feature about <b>Brickogram</b> is that it lets you choose the color of t
 
 <b>Brickogram</b> takes a little while to boot up, as some images required for the generation of the PDF files are embedded in the code. Thank you for patiently waiting! :-)
 
-Also check out my other app Pixel Art Reader (https://github.com/LPBeaulieu/PixelArtReader), which allows you to convert JPEG pixel art scans drawn on special graph paper into clean PNG pixel art images. You can even automatically remap the colors on your pixel art to those of the 1x1 plate scans found in the "1x1 Plate Scans" folder (see below for more details) You can now turn your favorite pictures into pixelated mosaic artwork by processing them with the GIMP software, according to the instructions included in the PDF document (https://github.com/LPBeaulieu/Brickogram-nonogram-mosaic-maker/blob/main/Brickogram%20Image%20Creation%20Tips.pdf) found on this github repo!
+Also check out my other app Pixel Art Reader (https://github.com/LPBeaulieu/PixelArtReader), which allows you to convert JPEG pixel art scans drawn on special graph paper into clean PNG pixel art images. You can even automatically remap the colors on your pixel art to those of the 1x1 plate scans found in the "1x1 Plate Scans" folder (see below for more details). You can now turn your favorite pictures into pixelated mosaic artwork by processing them with the GIMP software, according to the instructions included in the PDF document (https://github.com/LPBeaulieu/Brickogram-nonogram-mosaic-maker/blob/main/Brickogram%20Image%20Creation%20Tips.pdf) found on this github repo!
 </p>
 
 ## 📝 Table of Contents
