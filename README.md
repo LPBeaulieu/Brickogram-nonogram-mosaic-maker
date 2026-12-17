@@ -24,27 +24,10 @@ Also check out my other app Pixel Art Reader (https://github.com/LPBeaulieu/Pixe
 </p>
 
 ## 📝 Table of Contents
-- [Limitations](#limitations)
 - [Getting Started](#getting_started)
 - [Usage](#usage)
 - [Author](#author)
 - [Acknowledgments](#acknowledgments)
-
-## ⛓️ Limitations <a name = "limitations"></a>
-- You may place different True Type Font (".ttf") files in the following subfolders of the "Fonts" folder:
-	- Cover Page Heading Font: Font used for the heading of the cover page.
-	- Cover Page Subtitle Font: Font used for the subtitle of the cover page.
-	- Answer Key Page Heading Font: Font used for the heading of the answer key page.
-	- Instructions Pages Heading Font: Font used for the heading of the instructions section.
-	- Body Text Font: Font used for the body text found in the instructions section and on the required materials sheet.
-	- Materials Page Heading Font: Font used for the required materials page.
-	- Clue Sheets Heading Font: Font used for the heading of the clue sheets. As the font and font size of the clue sheets have an incidence on the vertical point on the page where the clue boxes start to be drawn, and since the code automatically generates a "Setting up the Puzzle" mockup image on the first page of the instructions section, whereby the "Above" and "Left" clue sheets will line up with the nonogram grid in that image, **it is recommended to use the CC0-Licensed font MEKSans-Regular that is provided with the code at the default font size of 70 pixels**.
-       - In case you wished to change the font for the clue sheet headers, the code will print the smallest font size that was obtained when scaling down each of these headings such that they would fit within the available space on the clue sheet pages. You could then set that as your default font size for the clue sheets heading font and adjust the vertical and horizontal shift of the nonogram grid in the mockup image if needed (see the "Nonogram Grid Horizontal Shift in Mockup Image" and "Nonogram Grid Vertical Shift in Mockup Image" settings in the "Setting up the Puzzle Mockup Image Settings Menu" menu).
-   -  Clue Numbers Font: Font used for the clue numbers on the clue sheets.
-
-
-- It goes without saying that 1 x 1 plates are quite small and present a choking hazard to young children and animals, so be mindful of not leaving loose 1 x 1 plates within their reach.   
-
 
 ## 🏁 Getting Started <a name = "getting_started"></a>
 
@@ -69,28 +52,28 @@ py -m pip install alive-progress
 
 ## 🎈 Usage <a name="usage"></a>
 
-- Once the pixelated images have been prepared, using <b>Brickogram</b> is actually very easy. Start by placing your pixelated images in the “Images” folder. Next, hold the "Shift" key while right-clicking in your working folder, then select "Open PowerShell window here" to access the PowerShell in your working folder and enter the following:
+- Once the pixelated images have been prepared, using <b>Brickogram</b> is actually very easy. Start by placing your pixelated images in the "Pixel Art Images" folder. Next, hold the "Shift" key while right-clicking in your working folder, then select "Open PowerShell window here" to access the PowerShell in your working folder and enter the following (or double-click on the executable file in the "Releases" section if your computer runs on Windows):
 
 ```
-py brickogram.py
+python Brickogram.py
 ```
-The code will take a few seconds to run, as it is creating two PDF documents containing your puzzle clues for the top and side panels. 
+The code will take a few minutes to run, as it is creating sets of four PDF documents containing your puzzle clues for the top and side panels, in A4 and US Letter format in 6 languages.
 
-- There are a few arguments that you could pass in after the above command, should you like to get different outputs:
+<h3>Font Files</h3>
+- You may place different True Type Font (".ttf") files in the following subfolders of the "Fonts" folder:
+	- Cover Page Heading Font: Font used for the heading of the cover page.
+	- Cover Page Subtitle Font: Font used for the subtitle of the cover page.
+	- Answer Key Page Heading Font: Font used for the heading of the answer key page.
+	- Instructions Pages Heading Font: Font used for the heading of the instructions section.
+	- Body Text Font: Font used for the body text found in the instructions section and on the required materials sheet.
+	- Materials Page Heading Font: Font used for the required materials page.
+	- Clue Sheets Heading Font: Font used for the heading of the clue sheets. As the font and font size of the clue sheets have an incidence on the vertical point on the page where the clue boxes start to be drawn, and since the code automatically generates a "Setting up the Puzzle" mockup image on the first page of the instructions section, whereby the "Above" and "Left" clue sheets will line up with the nonogram grid in that image, **it is recommended to use the CC0-Licensed font MEKSans-Regular that is provided with the code at the default font size of 70 pixels**.
+       - In case you wished to change the font for the clue sheet headers, the code will print the smallest font size that was obtained when scaling down each of these headings such that they would fit within the available space on the clue sheet pages. You could then set that as your default font size for the clue sheets heading font and adjust the vertical and horizontal shift of the nonogram grid in the mockup image if needed (see the "Nonogram Grid Horizontal Shift in Mockup Image" and "Nonogram Grid Vertical Shift in Mockup Image" settings in the "Setting up the Puzzle Mockup Image Settings Menu" menu).
+   -  Clue Numbers Font: Font used for the clue numbers on the clue sheets.
 
-  - In order to print in A4 format instead of US Letter format, simply pass in “A4” when running the code (' py brickogram.py "A4" '). 
+<h3>Font Files</h3>
 
-  - The number of cells per side of the square nonogram grid is set to 32 by default (as the standard square baseplates measure 32 studs per side), but may be changed to any number, as long as the total number of studs in the mosaic is a multiple of that number. That is to say your nonogram grid will fit "x" times within the total width and "y" times in the total height of your final mosaic, where "x" and "y" are both integers. For example, a mosaic with a total width 64 studs and a height of 128 studs would require a nonogram grid size of 16 x 16 (16 studs) or 32 x 32 (32 studs), both of which are common baseplate dimensions. Simply pass in the number of nonogram cells after the "nonogram_cells:" argument when running the code (for example: ' py brickogram "nonogram_cells:16" ' for a 16 x 16 stud nonogram grid).
 
-  - The code automatically picks the lightest color in each nonogram grid making up the mosaic, insofar as the number of 1 x 1 plates of that color within the grid is above the threshold (default of 5% of the total number of 1 x 1 plates in the grid, so 52 or more plates for a 32 x 32 grid). Should you want to specify a different threshold, simply pass in the desired percentage after the "auto_blanks:" argument (ex: "auto_blanks:10" for a 10% threshold).
-
-    Alternatively, should you wish to only have blanks of a single color for all of the nonograms generated from the images found in the "Images" folder, enter the color after the “blank:” argument, either in hex code or RGB format. The RGB code need to be parenthesized (' py brickogram.py "blank:(255,255,255)" ' would select white as the blank for all the nonogram puzzles making up each pixelated image in the "Images" folder).
-
-    You can also designate a blank color for an individual image by placing the parenthesized RGB value at the end of the file name (for instance: 'my pixelated image name (0,0,0).jpg' would set the blank color as black for all the nonogram puzzles making up that pixelated image).
-
-    Finally, you can choose to have nonograms without any blanks, with all the colors being included in the top and side panel clue sheets, by passing in the “no_blanks” argument when running the code.
-
-- Make sure to place any arguments you pass in within quotes and to include a space in-between arguments when running the Python code.
 
 ![Brickogram Puzzle Layout](https://github.com/LPBeaulieu/Brickogram-nonogram-mosaic-maker/blob/main/Github%20Page%20Images/Nonogram%20Clue%20Sheets%20Layout.jpg)<hr>
 When solving the nonogram puzzles, line up your clue pages with the baseplate that you will be using as a nonogram grid, using the grey lines that are drawn along the long edges of the clue sheets, as shown in the image above. You could also subdivide your grid by drawing horizontal and vertical lines on your baseplate using my biodegradable and erasable ink (https://www.instructables.com/Recipe-for-a-Multipurpose-Biodegradable-and-Wet-Er/<br><br>
